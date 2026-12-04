@@ -19,12 +19,12 @@
                 padding: 40px 20px;
             }
             .container {
-                max-width: 900px;
+                max-width:1000px ;
                 margin: 0 auto;
-                background-color: #ffffff;
+                background-color: white;
                 padding: 30px;
-                border-radius: 8px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                border-radius: 5px;
+/*                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);*/
             }
             background {
                 background-color: lightgoldenrodyellow;
@@ -32,7 +32,7 @@
             
             h2 {
                 margin-top: 0;
-                color: #333333;
+                color: black;
             }
             table {
                 width: 100%;
@@ -43,6 +43,7 @@
                 padding: 12px;
                 text-align: left;
                 border-bottom: 1px solid #dddddd;
+                border-color: black;
             }
             th {
                 background-color: #007bff;
@@ -62,20 +63,20 @@
                 border-radius: 18px;
             }
             .btn:hover {
-                background-color: #0056b3;
+                background-color: #9999ff;
             }
         </style>
     </head>
     <body>
         <div class="container">
-            <h2>Saved Student Profiles</h2>
+            <h2>View Student Profiles</h2>
 
             <table>
                 <thead>
                     <tr>
                         <th>Student ID</th>
                         <th>Name</th>
-                        <th>Programme</th>
+                        <th>Programmes</th>
                         <th>Email</th>
                         <th>Hobbies</th>
                         <th>Introduction</th>

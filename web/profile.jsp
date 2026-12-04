@@ -43,6 +43,21 @@
             
             .home-Btn:hover {
             background-color: lightsteelblue;
+            
+            .view-Btn{
+                display: block;
+                text-align: center;
+                margin-top: 25px;
+                padding: 12px;
+                background-color: #007bff;
+                color: #ffffff;
+                font-weight: bold;
+                border-radius: 8px;
+            }
+            
+            .view-Btn:hover{
+                background-color: lightsteelblue;
+            }
         }
         </style>
     </head>
@@ -58,7 +73,7 @@
             <p><strong>Short Introduction:</strong> ${profile.introduction}</p>
             
             <a href="index.html" class="home-Btn">home</a>
-            <a href="ProfileServlet">View All Profiles</a>
+            <a href="ProfileServlet" class="view-Btn">View All Profiles</a>
         </div>
         
 </html>

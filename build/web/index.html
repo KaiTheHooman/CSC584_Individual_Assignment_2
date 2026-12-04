@@ -50,6 +50,20 @@ and open the template in the editor.
             button[type="submit"]:hover, input[type="submit"]:hover{
                 background-color: lightskyblue;
             }
+            .view-Btn{
+                display: block;
+                text-align: center;
+                margin-top: 25px;
+                padding: 12px;
+                background-color: #007bff;
+                color: #ffffff;
+                font-weight: bold;
+                border-radius: 8px;
+            }
+            
+            .view-Btn:hover{
+                background-color: lightsteelblue;
+            }
         </style>
     </head>
     <body>
@@ -85,7 +99,7 @@ and open the template in the editor.
             </div>
 
             <button type="submit">Submit profile</button>
-            <a href="ProfileServlet">View All Profiles</a>
+            <a href="ProfileServlet" class="view-Btn">View All Profiles</a>
         </form>
         
     </body>

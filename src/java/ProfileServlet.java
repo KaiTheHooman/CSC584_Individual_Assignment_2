@@ -11,6 +11,9 @@ import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 
 /**
  *
@@ -39,15 +42,48 @@ public class ProfileServlet extends HttpServlet {
         String hobbies = request.getParameter("hobbies");
         String intro = request.getParameter("intro");
         
-        request.setAttribute("name" , name);
-        request.setAttribute("StudID", StudID);
-        request.setAttribute("programme", programme);
-        request.setAttribute("email", email);
-        request.setAttribute("hobbies", hobbies);
-        request.setAttribute("intro", intro);
+        //creating ProfileBean Object
+        ProfileBean profile = new ProfileBean();
+        profile.setStudentID(StudID);
+        profile.setName(name);
+        profile.setProgramme(programme);
+        profile.setEmail(email);
+        profile.setHobbies(hobbies);
+        profile.setIntroduction(intro);
         
-        request.getRequestDispatcher("profile.jsp").forward(request, response);
-        request.getRequestDispatcher("index.html") .forward(request, response);
+        String sql = "INSERT INTO Profile (studentID, name, programme, email, hobbies, introduction) VALUES (?, ?, ?, ?, ?, ?)";
+
+        try {
+            Class.forName("org.apache.derby.jdbc.ClientDriver");
+            Connection conn = DriverManager.getConnection("jdbc:derby://localhost:1527/StudentProfilesDB", "app", "app");
+            PreparedStatement ps = conn.prepareStatement(sql);
+
+            ps.setString(1, profile.getStudentID());
+            ps.setString(2, profile.getName());
+            ps.setString(3, profile.getProgramme());
+            ps.setString(4, profile.getEmail());
+            ps.setString(5, profile.getHobbies());
+            ps.setString(6, profile.getIntroduction());
+
+            ps.executeUpdate(); //writes the row into JavaDB
+            conn.close();
+
+            request.setAttribute("profile", profile);
+            request.getRequestDispatcher("profile.jsp").forward(request, response);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        
+//        request.setAttribute("name" , name);
+//        request.setAttribute("StudID", StudID);
+//        request.setAttribute("programme", programme);
+//        request.setAttribute("email", email);
+//        request.setAttribute("hobbies", hobbies);
+//        request.setAttribute("intro", intro);
+        
+//        request.getRequestDispatcher("profile.jsp").forward(request, response);
+//        request.getRequestDispatcher("index.html") .forward(request, response);
     }
     
     

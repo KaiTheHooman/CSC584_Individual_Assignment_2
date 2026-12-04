@@ -1,5 +1,6 @@
 # CSC584_Individual_Assignment_2
-2026118327
+- **Student Name:** Mohamad Khairul Zainal Bin Johnny Foo Tau Fen @ Mohd Zain
+- **Student ID:** 2026118327
 
 # Student Profile Management Web Application
 
@@ -51,3 +52,16 @@ A Java EE web application built using the MVC (Model-View-Controller) architectu
 1. **Clone or Download the Repository:**
    ```bash
    git clone [https://github.com/KaiTheHooman/CSC584_Individual_Assignment_2.git](https://github.com/KaiTheHooman/CSC584_Individual_Assignment_2.git)
+
+---
+
+## Project Screenshots
+
+### 1. Profile Input Form (`index.html`)
+![Input Form](screenshots/index.png)
+
+### 2. Saved Profile Confirmation (`profile.jsp`)
+![Saved Profile](screenshots/profile.png)
+
+### 3. View All Profiles, Search & Delete (`viewProfiles.jsp`)
+![View Profiles](screenshots/viewProfiles.png)

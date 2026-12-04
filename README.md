@@ -1,41 +1,53 @@
-# CSC584-Individual-Assignment-1
+# CSC584_Individual_Assignment_2
 2026118327
 
-# Personal Profile Web Application
+# Student Profile Management Web Application
 
-A simple Java-based web application built using Java Servlets, JSP, HTML, and CSS. The application allows users to input their personal and academic details via a styled web form, processes the request through a Servlet controller, and displays the submitted profile on a dedicated JSP view.
+A Java EE web application built using the MVC (Model-View-Controller) architecture with Java Servlets, JavaBeans, JDBC, JavaDB (Apache Derby), JSP, HTML, and CSS. The application allows users to input personal and academic details via a web form, persists the records into a relational database, and supports viewing, searching, and deleting student profiles.
 
 ---
 
 ## Features
 
-* **Profile Input Form (`index.html`):** Collects six key details from the user via an HTTP `POST` request:
-  * Full Name
-  * Student ID
-  * Programme
-  * Email Address
-  * Hobbies
-  * Short Self-Introduction
-* **Request Processing (`ProfileServlet.java`):** Captures incoming form parameters, binds them as request attributes, and forwards the request to the output view using `RequestDispatcher`.
-* **Profile Display (`profile.jsp`):** Dynamically renders the submitted user details using Expression Language (EL) and provides a navigation link back to the home form.
-* **Responsive Card Layout:** Styled with clean CSS featuring a centered card container, structured input fields, and styled action buttons.
+- **Profile Input Form (`index.html`):** Collects six key details from the user via an HTTP `POST` request:
+  - Student ID (Primary Key)
+  - Full Name
+  - Programme
+  - Email Address
+  - Hobbies
+  - Short Self-Introduction
+- **JavaBean Model (`ProfileBean.java`):** Encapsulates student profile attributes using standard private fields, a no-argument constructor, and public getters and setters.
+- **Database Controller (`ProfileServlet.java`):**
+  - Handles HTTP `POST` requests to populate a `ProfileBean` and insert records into `StudentProfilesDB` using JDBC `PreparedStatement`.
+  - Handles HTTP `GET` requests to retrieve records (`SELECT`), filter profiles (`LIKE`), and remove records (`DELETE`) before forwarding data to the view.
+- **Profile Confirmation View (`profile.jsp`):** Dynamically displays the newly saved profile using Expression Language (EL) with navigation links to add another profile or view all records.
+- **All Profiles & Management View (`viewProfiles.jsp`):** Displays all stored profiles from JavaDB in a structured table using JSTL (`<c:forEach>`), equipped with:
+  - **Search Profile:** Case-insensitive search bar to filter records by Student ID or Name.
+  - **Delete Profile:** One-click row deletion with confirmation prompt.
 
 ---
 
 ## Technologies Used
 
-* **Backend:** Java, Java Servlet API, JavaServer Pages (JSP)
-* **Frontend:** HTML5, CSS3
-* **IDE:** Apache NetBeans
-* **Application Server:** GlassFish
+- **Backend:** Java, Java Servlet API, JavaServer Pages (JSP), JSTL, JDBC
+- **Database:** JavaDB (Apache Derby)
+- **Frontend:** HTML5, CSS3
+- **IDE:** Apache NetBeans
+- **Application Server:** GlassFish
 
 ---
 
-## How to run the project
+## Database Setup
 
-1. Clone or Download the Repository: git clone [https://github.com/KaiTheHooman/CSC584-Individual-Assignment-1.git](https://github.com/KaiTheHooman/CSC584-Individual-Assignment-1.git)
-2. Open in Netbeans
-   * Go to File > Open Project and select the downloaded project.
-3. Build and Run:
-   * Click the green Run Project button (or press F6).
-   * Your default browser will open index.html. Fill in the six fields and click Submit to view the generated profile on profile.jsp.
+1. Open Apache NetBeans and navigate to the **Services** tab.
+2. Expand **Databases**, right-click **Java DB**, and select **Start Server**.
+3. Create a database named **`StudentProfilesDB`** (Username: `app`, Password: `app`).
+4. Connect to `StudentProfilesDB`, open the SQL Editor, and execute the provided **`database.sql`** script to create the `Profile` table.
+
+---
+
+## How to Run the Project
+
+1. **Clone or Download the Repository:**
+   ```bash
+   git clone [https://github.com/KaiTheHooman/CSC584_Individual_Assignment_2.git](https://github.com/KaiTheHooman/CSC584_Individual_Assignment_2.git)

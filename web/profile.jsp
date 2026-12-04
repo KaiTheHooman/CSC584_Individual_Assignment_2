@@ -47,15 +47,18 @@
         </style>
     </head>
     <body>
+        
+<!--        update to align with new class-->
         <div class="resultBox">
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Student ID:</strong> ${StudID}</p>
-            <p><strong>Program Code:</strong> ${programme}</p>
-            <p><strong>Email:</strong> ${email}</p>
-            <p><strong>Hobbies:</strong> ${hobbies}</p>
-            <p><strong>Short Introduction:</strong> ${intro}</p>
+            <p><strong>Name:</strong> ${profile.name}</p>
+            <p><strong>Student ID:</strong> ${profile.studentID}</p>
+            <p><strong>Program Code:</strong> ${profile.programme}</p>
+            <p><strong>Email:</strong> ${profile.email}</p>
+            <p><strong>Hobbies:</strong> ${profile.hobbies}</p>
+            <p><strong>Short Introduction:</strong> ${profile.introduction}</p>
             
             <a href="index.html" class="home-Btn">home</a>
+            <a href="ProfileServlet">View All Profiles</a>
         </div>
         
 </html>

@@ -1,0 +1,102 @@
+<%-- 
+    Document   : viewProfiles
+    Created on : Dec 4, 2026, 12:48:27 PM
+    Author     : User
+--%>
+
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core"%>
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+        <title>All Student Profiles</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f6f9;
+                margin: 0;
+                padding: 40px 20px;
+            }
+            .container {
+                max-width: 900px;
+                margin: 0 auto;
+                background-color: #ffffff;
+                padding: 30px;
+                border-radius: 8px;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            background {
+                background-color: lightgoldenrodyellow;
+            }
+            
+            h2 {
+                margin-top: 0;
+                color: #333333;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th, td {
+                padding: 12px;
+                text-align: left;
+                border-bottom: 1px solid #dddddd;
+            }
+            th {
+                background-color: #007bff;
+                color: white;
+            }
+            tr:hover {
+                background-color: #f1f5f9;
+            }
+            .btn {
+                display: inline-block;
+                margin-top: 20px;
+                padding: 10px 18px;
+                background-color: #007bff;
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 18px;
+            }
+            .btn:hover {
+                background-color: #0056b3;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <h2>Saved Student Profiles</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student ID</th>
+                        <th>Name</th>
+                        <th>Programme</th>
+                        <th>Email</th>
+                        <th>Hobbies</th>
+                        <th>Introduction</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!--loop for displaying each names-->
+                    <c:forEach var="p" items="${profileList}">
+                        <tr>
+                            <td>${p.studentID}</td>
+                            <td>${p.name}</td>
+                            <td>${p.programme}</td>
+                            <td>${p.email}</td>
+                            <td>${p.hobbies}</td>
+                            <td>${p.introduction}</td>
+                        </tr>
+                    </c:forEach>
+                </tbody>
+            </table>
+
+            <a href="index.html" class="btn">Add New Profile</a>
+        </div>
+    </body>
+</html>

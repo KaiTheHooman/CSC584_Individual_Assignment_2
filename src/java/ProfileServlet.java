@@ -14,6 +14,9 @@ import javax.servlet.http.HttpServletResponse;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -100,7 +103,35 @@ public class ProfileServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        processRequest(request, response);
+
+        List<ProfileBean> profileList = new ArrayList<>();
+        String sql = "SELECT * FROM Profile";
+
+        try {
+            Class.forName("org.apache.derby.jdbc.ClientDriver");
+            Connection conn = DriverManager.getConnection("jdbc:derby://localhost:1527/StudentProfilesDB", "app", "app");
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery();
+
+            while (rs.next()) {
+                ProfileBean p = new ProfileBean();
+                p.setStudentID(rs.getString("studentID"));
+                p.setName(rs.getString("name"));
+                p.setProgramme(rs.getString("programme"));
+                p.setEmail(rs.getString("email"));
+                p.setHobbies(rs.getString("hobbies"));
+                p.setIntroduction(rs.getString("introduction"));
+
+                profileList.add(p);
+            }
+
+            conn.close();
+            request.setAttribute("profileList", profileList);
+            request.getRequestDispatcher("viewProfiles.jsp").forward(request, response);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**

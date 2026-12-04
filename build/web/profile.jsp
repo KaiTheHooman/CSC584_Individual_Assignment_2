@@ -44,6 +44,7 @@
             .home-Btn:hover {
             background-color: lightsteelblue;
             
+            }
             .view-Btn{
                 display: block;
                 text-align: center;
@@ -58,7 +59,7 @@
             .view-Btn:hover{
                 background-color: lightsteelblue;
             }
-        }
+        
         </style>
     </head>
     <body>

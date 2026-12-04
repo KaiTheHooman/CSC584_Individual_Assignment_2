@@ -110,6 +110,16 @@ public class ProfileServlet extends HttpServlet {
         try {
             Class.forName("org.apache.derby.jdbc.ClientDriver");
             Connection conn = DriverManager.getConnection("jdbc:derby://localhost:1527/StudentProfilesDB", "app", "app");
+            //Delete record if action=delete is clicked
+            String action = request.getParameter("action");
+            String deleteId = request.getParameter("id");
+
+            if ("delete".equals(action) && deleteId != null) {
+                String deleteSql = "DELETE FROM Profile WHERE studentID = ?";
+                PreparedStatement deletePs = conn.prepareStatement(deleteSql);
+                deletePs.setString(1, deleteId);
+                deletePs.executeUpdate();
+            }
             PreparedStatement ps;
 
             if (keyword != null && !keyword.trim().isEmpty()) {

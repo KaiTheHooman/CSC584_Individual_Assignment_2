@@ -65,26 +65,78 @@
             .btn:hover {
                 background-color: #9999ff;
             }
+            .dlt-Btn{
+                display: inline-block;
+                margin-top: auto;
+                padding: 10px 18px;
+                background-color: #007bff;
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 18px;
+                
+            }
+            
+            .dlt-Btn:hover{
+                background-color: #9999ff;
+            }
+            
+            .search-btn{
+                display: inline-block;
+                margin-top: auto;
+                padding: 10px 18px;
+                background-color: #007bff;
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 18px;
+            }
+            
+            .search-btn:hover{
+                background-color: #9999ff;
+            }
+            
+            .search-bar{
+                display: block;
+                border-radius: 8px;
+                margin-bottom: 10px;
+            }
+            
+            .reset-btn{
+                display: inline-block;
+                margin-top: auto;
+                padding: 10px 18px;
+                background-color: red;
+                color: #ffffff;
+                text-decoration: none;
+                font-weight: bold;
+                border-radius: 18px;
+            }
+            
+            .reset-btn:hover{
+                background-color: grey;
+            }
         </style>
     </head>
     <body>
         <div class="container">
             <h2>View Student Profiles</h2>
-            <form action="ProfileServlet" method="get" style="margin-bottom: 20px;">
-                <input type="text" name="keyword" placeholder="Search by Student ID or Name..." 
-                       value="${param.keyword}" >
-                <button type="submit">Search</button>
-                <a href="ProfileServlet">Reset</a>
+            <form action="ProfileServlet" method="get">
+                <input type="text" name="keyword" placeholder="Search by Student ID or Name..." value="${param.keyword}" style="search-bar" >
+                <button type="submit" class="search-btn">Search</button>
+                <a href="ProfileServlet" class="reset-btn">Reset</a>
             </form>
             <table>
                 <thead>
                     <tr>
+                        
                         <th>Student ID</th>
                         <th>Name</th>
                         <th>Programmes</th>
                         <th>Email</th>
                         <th>Hobbies</th>
                         <th>Introduction</th>
+                        <th>Action</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -97,6 +149,11 @@
                             <td>${p.email}</td>
                             <td>${p.hobbies}</td>
                             <td>${p.introduction}</td>
+                            <td>
+                                <a href="ProfileServlet?action=delete&id=${p.studentID}" class="dlt-Btn">
+                                   Delete
+                                </a>
+                            </td>
                         </tr>
                     </c:forEach>
                 </tbody>

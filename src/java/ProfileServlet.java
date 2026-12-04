@@ -105,12 +105,24 @@ public class ProfileServlet extends HttpServlet {
             throws ServletException, IOException {
 
         List<ProfileBean> profileList = new ArrayList<>();
-        String sql = "SELECT * FROM Profile";
+        String keyword = request.getParameter("keyword");
 
         try {
             Class.forName("org.apache.derby.jdbc.ClientDriver");
             Connection conn = DriverManager.getConnection("jdbc:derby://localhost:1527/StudentProfilesDB", "app", "app");
-            PreparedStatement ps = conn.prepareStatement(sql);
+            PreparedStatement ps;
+
+            if (keyword != null && !keyword.trim().isEmpty()) {
+                String sql = "SELECT * FROM Profile WHERE LOWER(studentID) LIKE ? OR LOWER(name) LIKE ?";
+                ps = conn.prepareStatement(sql);
+                String pattern = "%" + keyword.trim().toLowerCase() + "%";
+                ps.setString(1, pattern);
+                ps.setString(2, pattern);
+            } else {
+                String sql = "SELECT * FROM Profile";
+                ps = conn.prepareStatement(sql);
+            }
+
             ResultSet rs = ps.executeQuery();
 
             while (rs.next()) {

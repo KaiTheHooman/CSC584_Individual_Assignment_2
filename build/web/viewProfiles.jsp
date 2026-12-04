@@ -70,7 +70,12 @@
     <body>
         <div class="container">
             <h2>View Student Profiles</h2>
-
+            <form action="ProfileServlet" method="get" style="margin-bottom: 20px;">
+                <input type="text" name="keyword" placeholder="Search by Student ID or Name..." 
+                       value="${param.keyword}" >
+                <button type="submit">Search</button>
+                <a href="ProfileServlet">Reset</a>
+            </form>
             <table>
                 <thead>
                     <tr>
